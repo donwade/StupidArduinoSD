@@ -300,12 +300,7 @@ void setup()
 
     cout << F("SdFat version: ") << SD_FAT_VERSION_STR << endl;
     printConfig(SD_CONFIG);
-}
 
-
-//------------------------------------------------------------------------------
-void loop()
-{
     // Read any existing Serial data.
     clearSerialInput();
 
@@ -373,4 +368,9 @@ void loop()
     }
 
     dmpVol();
+    cout << F("\ndone bye bye\n");
+}
+
+void loop(void)
+{
 }
