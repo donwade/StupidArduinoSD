@@ -383,9 +383,11 @@ void setup()
 
 
 #if 0
+// provide local definition
 esp_err_t  gpio_set_level(gpio_num_t gpio_num, uint32_t level)
 {
 	Serial.println("hello\n");
+	return ESP_OK;
 }
 #endif
 
@@ -395,19 +397,19 @@ esp_err_t  gpio_set_level(gpio_num_t gpio_num, uint32_t level)
 // https://www.google.com/search?client=ubuntu-sn&channel=fs&q=linux+linker+call+weak+implementation
 
 
-#if 1
-#define TEST_FUNCTION gpio_set_level
+#if 0
+#define TEST_FUNCTION gpio_set_level  // weak in linker
 #else
-#define TEST_FUNCTION doesNotExist
+#define TEST_FUNCTION doesNotExist  // never implemented
 #endif
 
-  // Declare an optional external function
-  esp_err_t  __attribute__((weak)) TEST_FUNCTION(gpio_num_t gpio_num, uint32_t level);
+ // Declare an optional external function
+ esp_err_t  __attribute__((weak)) TEST_FUNCTION(gpio_num_t gpio_num, uint32_t level);
   
 
 #define note(a,b) "\n" a STR(TEST_FUNCTION) b "\n"
 
-#define TEST_PIN (gpio_num_t)23
+#define TEST_PIN (gpio_num_t)0   // speaker pin of sorts
 
 void loop(void)
 {
