@@ -289,19 +289,16 @@ void printConfig(SdioConfig config)
 //-----------------------------------------------------------------------------
 void setup()
 {
-/*
+
     M5.begin();
 
 	M5.Display.setTextSize(2);
 	M5.Display.setTextColor(TFT_WHITE, TFT_BLACK);
 	M5.Display.setCursor(0, 0);
 	M5.Display.print("Hello, LCD!");
-*/
+
     Serial.begin(115200);
     
-	//------------------------------
-
-	return; //sssssssssssssssssssssssssssssssssssssssssssss
 	
     cout << F("SdFat version: ") << SD_FAT_VERSION_STR << endl;
     printConfig(SD_CONFIG);
@@ -397,7 +394,7 @@ esp_err_t  gpio_set_level(gpio_num_t gpio_num, uint32_t level)
 // https://www.google.com/search?client=ubuntu-sn&channel=fs&q=linux+linker+call+weak+implementation
 
 
-#if 0
+#if 1
 #define TEST_FUNCTION gpio_set_level  // weak in linker
 #else
 #define TEST_FUNCTION doesNotExist  // never implemented
@@ -405,6 +402,14 @@ esp_err_t  gpio_set_level(gpio_num_t gpio_num, uint32_t level)
 
  // Declare an optional external function
  esp_err_t  __attribute__((weak)) TEST_FUNCTION(gpio_num_t gpio_num, uint32_t level);
+
+
+esp_err_t  TEST_FUNCTION(gpio_num_t gpio_num, uint32_t level)
+{
+	Serial.printf("INTERCEPTED " STR(TEST_FUNCTION) "  pin %d gets %d \n", gpio_num, level);
+	return OK;
+}
+
   
 
 #define note(a,b) "\n" a STR(TEST_FUNCTION) b "\n"
@@ -414,7 +419,8 @@ esp_err_t  gpio_set_level(gpio_num_t gpio_num, uint32_t level)
 void loop(void)
 {
 	//------------------------------
-	Serial.println("kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk");
+	
+	Serial.printf("\ninside loop inside loop --------------------------------\n");
 
 	// Unresolved weak references evaluate to NULL (0) at runtime
 	if (TEST_FUNCTION)
@@ -447,7 +453,7 @@ void loop(void)
 	digitalWrite(TEST_PIN, LOW);
 	delay(500);
 	LINE;
-	Serial.println("kxkxkxkxkxkxkxkxkxkxkxkxkxkxkxkxkxkxkxk");
+	Serial.println("loop stopped forever ------------------------------");
 	
 	delay(-1);
 }
