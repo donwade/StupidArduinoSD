@@ -389,6 +389,7 @@ void gpio_set_level(uint8_t pinno, uint8_t value)
 */
 
 
+// https://www.google.com/search?client=ubuntu-sn&channel=fs&q=linux+linker+call+weak+implementation
 
 // Declare an optional external function
 esp_err_t  __attribute__((weak)) gpio_set_level(gpio_num_t gpio_num, uint32_t level);
@@ -405,9 +406,10 @@ void loop(void)
 		gpio_set_level(TEST_PIN, true);
 		Serial.printf("gpio_set_level not linked.\n");
 	}
-//	else {
-//		Serial.printf("gpio_set_level IS  linked.\n");
-//	}
+	else 
+	{
+		Serial.printf("gpio_set_level IS  linked.\n");
+	}
 	
 	LINE;
 	pinMode(TEST_PIN, INPUT);
