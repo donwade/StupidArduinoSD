@@ -381,18 +381,32 @@ void setup()
 
 #define LINE Serial.printf(" >>>> %s:%d\n", __FILE__, __LINE__)
 
-/*
-void gpio_set_level(uint8_t pinno, uint8_t value)
-{
-	
-}
-*/
 
+#if 0
+esp_err_t  gpio_set_level(gpio_num_t gpio_num, uint32_t level)
+{
+	Serial.println("hello\n");
+}
+#endif
+
+#define STR_HELPER(x) #x
+#define STR(x) STR_HELPER(x)
 
 // https://www.google.com/search?client=ubuntu-sn&channel=fs&q=linux+linker+call+weak+implementation
 
-// Declare an optional external function
-esp_err_t  __attribute__((weak)) gpio_set_level(gpio_num_t gpio_num, uint32_t level);
+
+#if 1
+#define TEST_FUNCTION gpio_set_level
+#else
+#define TEST_FUNCTION doesNotExist
+#endif
+
+  // Declare an optional external function
+  esp_err_t  __attribute__((weak)) TEST_FUNCTION(gpio_num_t gpio_num, uint32_t level);
+  
+
+#define note(a,b) "\n" a STR(TEST_FUNCTION) b "\n"
+
 #define TEST_PIN (gpio_num_t)23
 
 void loop(void)
@@ -401,14 +415,14 @@ void loop(void)
 	Serial.println("kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk");
 
 	// Unresolved weak references evaluate to NULL (0) at runtime
-	if (gpio_set_level)
+	if (TEST_FUNCTION)
 	{
-		gpio_set_level(TEST_PIN, true);
-		Serial.printf("gpio_set_level not linked.\n");
+		TEST_FUNCTION(TEST_PIN, true);
+		Serial.printf(note("PATH1 : ", " is implemented\n"));
 	}
 	else 
 	{
-		Serial.printf("gpio_set_level IS  linked.\n");
+		Serial.printf(note("PATH2 : "," has NO implementation.\n"));
 	}
 	
 	LINE;
