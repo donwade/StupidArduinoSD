@@ -1,0 +1,2 @@
+m5-stackS2 --log-info --dns_name GOLD --log-anything -Wl,--wrap=gpio_set_level -Wl,--verbose
+

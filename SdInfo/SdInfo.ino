@@ -289,15 +289,20 @@ void printConfig(SdioConfig config)
 //-----------------------------------------------------------------------------
 void setup()
 {
+/*
     M5.begin();
+
+	M5.Display.setTextSize(2);
+	M5.Display.setTextColor(TFT_WHITE, TFT_BLACK);
+	M5.Display.setCursor(0, 0);
+	M5.Display.print("Hello, LCD!");
+*/
     Serial.begin(115200);
+    
+	//------------------------------
 
-    // Wait for USB Serial
-    while (!Serial)
-    {
-        yield();
-    }
-
+	return; //sssssssssssssssssssssssssssssssssssssssssssss
+	
     cout << F("SdFat version: ") << SD_FAT_VERSION_STR << endl;
     printConfig(SD_CONFIG);
 
@@ -332,7 +337,7 @@ void setup()
     }
 
     t = millis() - t;
-    cout << F("init time: ") << dec << t << " ms" << endl;
+    cout << F("sd.cardBegin  init time: ") << dec << t << " ms" << endl;
 
     if (!sd.card()->readCID(&cid) || !sd.card()->readCSD(&csd) ||
         !sd.card()->readOCR(&ocr) || !sd.card()->readSCR(&scr))
@@ -368,9 +373,63 @@ void setup()
     }
 
     dmpVol();
+    
+    cout << F("\ntest LCD next\n");
+	M5.Display.print("Bye, LCD!");
     cout << F("\ndone bye bye\n");
 }
 
+#define LINE Serial.printf(" >>>> %s:%d\n", __FILE__, __LINE__)
+
+/*
+void gpio_set_level(uint8_t pinno, uint8_t value)
+{
+	
+}
+*/
+
+
+
+// Declare an optional external function
+esp_err_t  __attribute__((weak)) gpio_set_level(gpio_num_t gpio_num, uint32_t level);
+#define TEST_PIN (gpio_num_t)23
+
 void loop(void)
 {
+	//------------------------------
+	Serial.println("kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk");
+
+	// Unresolved weak references evaluate to NULL (0) at runtime
+	if (gpio_set_level)
+	{
+		gpio_set_level(TEST_PIN, true);
+		Serial.printf("gpio_set_level not linked.\n");
+	}
+//	else {
+//		Serial.printf("gpio_set_level IS  linked.\n");
+//	}
+	
+	LINE;
+	pinMode(TEST_PIN, INPUT);
+
+#if 0
+	LINE;
+	int read = digitalRead(TEST_PIN);
+	
+	LINE;
+	pinMode(TEST_PIN, OUTPUT);
+#endif
+
+	LINE;
+	digitalWrite(TEST_PIN, HIGH);
+	LINE;
+	delay(500);
+
+	LINE;
+	digitalWrite(TEST_PIN, LOW);
+	delay(500);
+	LINE;
+	Serial.println("kxkxkxkxkxkxkxkxkxkxkxkxkxkxkxkxkxkxkxk");
+	
+	delay(-1);
 }
